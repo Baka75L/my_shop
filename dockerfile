@@ -17,6 +17,8 @@ COPY public/ ./public/
 RUN npm run build
 
 # Stage 3: Final image (PHP-FPM + Nginx)
+RUN apt-get update && apt-get install -y --no-install-recommends nginx supervisor \
+    && docker-php-ext-install pdo_mysql opcache
 FROM php:8.4-fpm
 RUN apt-get update && apt-get install -y --no-install-recommends nginx \
     && docker-php-ext-install pdo_mysql opcache
@@ -26,4 +28,5 @@ COPY --from=assets /var/www/public/build ./public/build
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 RUN chown -R www-data:www-data storage bootstrap/cache
 EXPOSE 80
-CMD ["nginx", "-g", "daemon off;"]
+COPY docker/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
+CMD ["supervisord", "-c", "/etc/supervisor/conf.d/supervisord.conf"]
