@@ -1,4 +1,4 @@
-# Stage 1: PHP dependencies
+# Stage 1: PHP dependencie
 FROM php:8.4-fpm AS builder
 RUN apt-get update && apt-get install -y --no-install-recommends \
     unzip libzip-dev libicu-dev libpng-dev libonig-dev \
