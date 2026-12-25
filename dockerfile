@@ -23,6 +23,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     nginx supervisor libzip-dev libicu-dev libonig-dev \
     && docker-php-ext-install pdo_mysql opcache zip intl bcmath \
     && rm -rf /var/lib/apt/lists/*
+RUN rm -f /etc/nginx/sites-enabled/default
 WORKDIR /var/www
 COPY --from=builder /var/www ./
 COPY --from=assets /var/www/public/build ./public/build
