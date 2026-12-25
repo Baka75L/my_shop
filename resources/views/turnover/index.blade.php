@@ -25,8 +25,26 @@
     </table>
 
     <p style="color: #666; margin-top: 0.5rem; font-size: 0.9em;">
-        <em>Разница между «потрачено на закупки» и «себестоимость проданного» — это стоимость товара, который ещё лежит на складе.</em>
+ 
     </p>
+
+    <h2 style="margin-top: 2rem;">Ожидаемые показатели</h2>
+
+    <p style="color: #666; font-size: 0.9em; margin-top: 0;">
+        Если продать всё, что сейчас есть на складе, по текущим ценам:
+    </p>
+
+    <table>
+        <tr>
+            <th>Ожидаемая выручка</th>
+            <td>{{ number_format($expectedRevenue, 2, ',', ' ') }} ₽</td>
+            <th>Ожидаемая прибыль</th>
+            <td style="color: {{ $expectedProfit >= 0 ? 'green' : 'red' }}; font-weight: bold;">
+                {{ number_format($expectedProfit, 2, ',', ' ') }} ₽
+            </td>
+        </tr>
+    </table>
+
 
     <hr style="margin: 2rem 0;">
 

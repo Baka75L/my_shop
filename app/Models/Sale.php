@@ -12,6 +12,7 @@ class Sale extends Model
 
     protected $fillable = [
         'item_id',
+        'order_id',
         'amount',
         'sale_price',
         'purchase_price',
@@ -23,7 +24,7 @@ class Sale extends Model
 
     public function item(): BelongsTo
     {
-        return $this->belongsTo(Item::class, 'item_id');
+        return $this->belongsTo(Item::class, 'item_id')->withTrashed();
     }
 
 }
