@@ -9,9 +9,7 @@ use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\OrderController;
 use App\Models\OrderItem;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [CatalogController::class, 'index'])->name('catalog.index');
 
 Route::middleware('auth')->group(function () {
 
@@ -32,7 +30,7 @@ Route::middleware('auth')->group(function () {
     Route::patch('/orders/{order}/items/{item}', [OrderController::class, 'updateItem'])->name('orders.items.update');
 });
 
-Route::get('/catalog', [CatalogController::class, 'index'])->name('catalog.index');
+//Route::get('/catalog', [CatalogController::class, 'index'])->name('catalog.index');
 
 Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
 Route::post('/cart/add/{item}', [CartController::class, 'add'])->name('cart.add');
