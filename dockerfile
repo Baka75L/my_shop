@@ -17,9 +17,9 @@ COPY public/ ./public/
 RUN npm run build
 
 # Stage 3: Final image (PHP-FPM + Nginx)
+FROM php:8.4-fpm
 RUN apt-get update && apt-get install -y --no-install-recommends nginx supervisor \
     && docker-php-ext-install pdo_mysql opcache
-FROM php:8.4-fpm
 RUN apt-get update && apt-get install -y --no-install-recommends nginx \
     && docker-php-ext-install pdo_mysql opcache
 WORKDIR /var/www
